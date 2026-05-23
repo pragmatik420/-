@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #0d0618;
+      --bg-2: #120b24;
+      --bg-3: #1a1030;
+      --text: #fff;
+      --muted: rgba(235, 225, 255, .76);
+      --accent: #c084fc;
+      --radius-xl: 34px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: #0a0515;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(192, 132, 252, .22), transparent 24%),
+        radial-gradient(circle at 85% 12%, rgba(236, 72, 153, .18), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(139, 92, 246, .16), transparent 28%),
+        radial-gradient(circle at 70% 60%, rgba(244, 114, 182, .08), transparent 30%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 240px;
+      height: 240px;
+      top: -50px;
+      left: -60px;
+      background: rgba(192, 132, 252, .28);
+      animation: blobOne 9s ease-in-out infinite;
+    }
+
+    body::after {
+      width: 260px;
+      height: 260px;
+      right: -70px;
+      bottom: 90px;
+      background: rgba(236, 72, 153, .20);
+      animation: blobTwo 10s ease-in-out infinite;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .layout {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 0 8px;
+    }
+
+    .icon {
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 16px;
+      filter:
+        drop-shadow(0 8px 20px rgba(0, 0, 0, .35))
+        drop-shadow(0 0 20px rgba(192, 132, 252, .30));
+      animation: iconFloat 2.8s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+    }
+
+    .description {
+      max-width: 420px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .main-cta-btn {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 30px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      background:
+        linear-gradient(135deg, rgba(192, 132, 252, .95), rgba(236, 72, 153, .90));
+      box-shadow:
+        0 18px 45px rgba(192, 132, 252, .32),
+        inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: .2s ease;
+    }
+
+    .main-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 24px 55px rgba(192, 132, 252, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+
+    .resources-block {
+      width: 100%;
+    }
+
+    .resources-title {
+      margin: 0 0 14px 6px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      color: #fff;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+    }
+
+    .panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .055));
+      border: 1px solid rgba(255, 255, 255, .16);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      isolation: isolate;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 25%),
+        radial-gradient(circle at top center, rgba(255, 255, 255, .10), transparent 42%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(18px);
+      opacity: .9;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      width: 90px;
+      height: 90px;
+      top: 28px;
+      left: -20px;
+      background: rgba(192, 132, 252, .18);
+      animation: orbOne 8s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 110px;
+      height: 110px;
+      top: 120px;
+      right: -36px;
+      background: rgba(255, 255, 255, .08);
+      animation: orbTwo 9s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 84px;
+      height: 84px;
+      bottom: 70px;
+      right: -18px;
+      background: rgba(236, 72, 153, .14);
+      animation: orbThree 7s ease-in-out infinite;
+    }
+
+    .links {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .link-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      text-align: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .06));
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .13),
+        0 10px 24px rgba(0, 0, 0, .22);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      overflow: hidden;
+      transition: .18s ease;
+    }
+
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, .18) 48%, transparent 72%);
+      transform: translateX(-135%);
+      transition: transform .75s ease;
+    }
+
+    .link-btn:hover::before {
+      transform: translateX(135%);
+    }
+
+    .link-btn:hover {
+      border-color: rgba(192, 132, 252, .35);
+      background:
+        linear-gradient(180deg, rgba(192, 132, 252, .18), rgba(255, 255, 255, .07));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        0 16px 34px rgba(0, 0, 0, .26),
+        0 0 0 1px rgba(192, 132, 252, .08);
+      transform: translateY(-2px);
+    }
+
+    .link-btn:active {
+      transform: scale(.985);
+    }
+
+    .footer-text {
+      position: relative;
+      z-index: 1;
+      margin: 14px 6px 2px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .footer-text a {
+      color: #d8b4fe;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    .warning-card {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 120, 120, .16), rgba(255, 255, 255, .055));
+      border: 1px solid rgba(255, 120, 120, .28);
+      color: rgba(255, 232, 232, .94);
+      font-size: 13.5px;
+      line-height: 1.45;
+      text-align: center;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .1),
+        0 14px 34px rgba(255, 0, 0, .08);
+    }
+
+    .warning-card strong {
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ── Desktop (>=900px) ── */
+    @media (min-width: 900px) {
+      .page {
+        padding: 40px;
+      }
+
+      .layout {
+        max-width: 1060px;
+        display: grid;
+        grid-template-columns: 1fr 470px;
+        align-items: center;
+        gap: 70px;
+      }
+
+      .brand {
+        text-align: left;
+        margin-bottom: 0;
+      }
+
+      .icon {
+        font-size: 104px;
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        font-size: 68px;
+        max-width: 560px;
+      }
+
+      .description {
+        margin: 22px 0 0;
+        max-width: 540px;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .main-cta-btn {
+        margin-top: 34px;
+        min-height: 60px;
+        padding: 0 36px;
+        font-size: 17px;
+      }
+
+      .resources-title {
+        font-size: 34px;
+        margin: 0 0 18px 8px;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .link-btn {
+        min-height: 62px;
+        font-size: 16px;
+      }
+
+      .warning-card {
+        font-size: 14px;
+        padding: 16px 18px;
+      }
+    }
+
+    /* ── Small phones ── */
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 31px;
+      }
+
+      .description {
+        font-size: 13px;
+      }
+
+      .icon {
+        font-size: 64px;
+      }
+
+      .link-btn {
+        font-size: 14px;
+        min-height: 54px;
+      }
+
+      .main-cta-btn {
+        width: 100%;
+      }
+    }
+
+    /* ── Animations ── */
+    @keyframes iconFloat {
+      0%   { transform: translateY(-7px) }
+      50%  { transform: translateY(9px) }
+      100% { transform: translateY(-7px) }
+    }
+
+    @keyframes blobOne {
+      0%   { transform: translate(0, 0) scale(1) }
+      50%  { transform: translate(20px, 24px) scale(1.08) }
+      100% { transform: translate(0, 0) scale(1) }
+    }
+
+    @keyframes blobTwo {
+      0%   { transform: translate(0, 0) scale(1) }
+      50%  { transform: translate(-20px, -22px) scale(1.1) }
+      100% { transform: translate(0, 0) scale(1) }
+    }
+
+    @keyframes orbOne {
+      0%   { transform: translate(0, 0) }
+      50%  { transform: translate(10px, 14px) }
+      100% { transform: translate(0, 0) }
+    }
+
+    @keyframes orbTwo {
+      0%   { transform: translateY(0) scale(1) }
+      50%  { transform: translateY(12px) scale(1.08) }
+      100% { transform: translateY(0) scale(1) }
+    }
+
+    @keyframes orbThree {
+      0%   { transform: translate(0, 0) }
+      50%  { transform: translate(-10px, -12px) }
+      100% { transform: translate(0, 0) }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="layout">
+
+      <!-- Left / top section: brand -->
+      <section class="brand">
+        <div class="icon" id="siteIcon"></div>
+        <h1 id="siteTitle"></h1>
+        <p class="description" id="siteDescription"></p>
+        <a class="main-cta-btn" id="ctaButton" href="#" target="_blank" rel="noopener"></a>
+      </section>
+
+      <!-- Right / bottom section: resources -->
+      <section class="resources-block">
+        <h2 class="resources-title" id="resourcesTitle"></h2>
+
+        <div class="panel">
+          <span class="liquid-orb orb-1"></span>
+          <span class="liquid-orb orb-2"></span>
+          <span class="liquid-orb orb-3"></span>
+
+          <div class="links" id="linksContainer"></div>
+
+          <p class="footer-text" id="footerText"></p>
+        </div>
+
+        <div class="warning-card" id="warningCard"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Config file — edit config.js to change content -->
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var c = CONFIG;
+
+      document.getElementById("siteIcon").innerHTML = c.icon;
+      document.getElementById("siteTitle").textContent = c.title;
+      document.getElementById("siteDescription").textContent = c.description;
+
+      document.title = c.title;
+
+      var cta = document.getElementById("ctaButton");
+      cta.textContent = c.ctaButton.text;
+      cta.href = c.ctaButton.url;
+
+      document.getElementById("resourcesTitle").textContent = c.resourcesTitle;
+
+      var container = document.getElementById("linksContainer");
+      c.links.forEach(function (link) {
+        var a = document.createElement("a");
+        a.className = "link-btn";
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = link.text;
+        container.appendChild(a);
+      });
+
+      var footer = document.getElementById("footerText");
+      if (c.footerText) {
+        footer.innerHTML = c.footerText;
+      } else {
+        footer.classList.add("hidden");
+      }
+
+      var warning = document.getElementById("warningCard");
+      if (c.warningText) {
+        warning.innerHTML = c.warningText;
+      } else {
+        warning.classList.add("hidden");
+      }
+    })();
+  </script>
+</body>
+</html>
